@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this research companion if you use these materials."
+title: "Translation Analytics for Freelancers III: Multistage LLM-Assisted Revision Beyond the CAT Tool — Research Companion"
+type: dataset
+authors:
+  - family-names: Balashov
+    given-names: Yuri
+    affiliation: University of Georgia
+version: 0.1.0
+repository-code: "https://github.com/YuriBalashov/taf3-llm-revision"
+url: "https://github.com/YuriBalashov/taf3-llm-revision"
