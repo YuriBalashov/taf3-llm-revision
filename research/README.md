@@ -1,0 +1,13 @@
+# Research workflow
+
+The exploratory implementation compares two starting translations (DeepL-auto and DeepSeek-R1-32B) of the same ordered English–Russian document. The three stages use an ABA design: Claude for substantive revision, ChatGPT for constrained fluency revision, then Claude for adjudication. T0 is the initial translation; T1, T2 and T3 are successive outputs. All six full-document sessions were conducted on December 9, 2026. The manuscript reports fresh Claude conversations with memory disabled and fresh ChatGPT Temporary Chats; the latter is an author-reported setting, not independently established by the archived session records. Reported interface settings were Claude Opus 5.5 Extra Manual and ChatGPT High effort; exact backend identifiers are unavailable.
+
+Each stage used a complete ordered XLSX with stable segment IDs and the same synthetic healthcare style guide. Stage 1 input contained source and T0; Stage 2 source and T1; Stage 3 source, T1 and T2. Stage 2 flags were retained separately and were not passed to Stage 3. No deliberate chunking, reference translation, glossary, or evaluation scores were supplied. Full-document input does not establish exhaustive contextual processing. The three [original prompts](prompts/) are preserved unchanged; they are not generalized templates.
+
+## Analytical definitions
+
+For each snapshot pair ab, Ta is the hypothesis and Tb the computational reference (not a gold-standard translation). TER is directional, reported as 100 × total algorithmic edits / total later-version token count. Macro TER averages individual segment TER scores. NLD is character Levenshtein distance divided by the longer string's character count (zero for two empty strings), expressed as a percentage; mean NLD averages all segments, including unchanged ones. Strings were NFC-normalized and whitespace standardized by Python split/join, retaining case and punctuation. Exact-change counts instead use original unnormalized string inequality. Zero distance and exact equality are distinct. Direct nonadjacent distances are not sums of adjacent distances.
+
+The recorded environment was Python 3.14.4 (Unicode 16.0.0), SacreBLEU 2.5.1 with TER signature `nrefs:1|case:mixed|tok:tercom|norm:yes|punct:yes|asian:no|version:2.5.1`, and RapidFuzz 3.14.3. No scripts or inputs for rerunning these calculations are included in this initial release.
+
+The metrics describe textual change, not translation quality, error rates, actual LLM editing operations or measured post-editing effort. Adjudication labels express model decisions and exact-string relations, not independent assessments of correctness. No formal QE, human evaluation, productivity experiment or inferential model comparison was undertaken for this study.
